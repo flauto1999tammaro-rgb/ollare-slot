@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ollare Slot ULTRA WIDE</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="casino-bg"></div>
+
+    <div id="welcome-screen" class="welcome-container">
+        <h1 class="logo-text">💎 OLLARE <span>SLOTS</span> 💎</h1>
+        <div class="info-scroll">
+            <h2>TABELLA PAGAMENTI</h2>
+            <div class="paytable-grid">
+                <div class="pay-item frame-id-10"><img src="img/sym10.jpg"><span>ALTO</span></div>
+                <div class="pay-item frame-id-9"><img src="img/sym9.jpg"><span>ALTO</span></div>
+                <div class="pay-item frame-id-8"><img src="img/sym8.jpg"><span>ALTO</span></div>
+                <div class="pay-item frame-id-7"><img src="img/sym7.jpg"><span>MEDIO</span></div>
+                <div class="pay-item frame-id-6"><img src="img/sym6.jpg"><span>MEDIO</span></div>
+                <div class="pay-item frame-id-5"><img src="img/sym5.jpg"><span>MEDIO</span></div>
+                <div class="pay-item frame-id-4"><img src="img/sym4.jpg"><span>BASSO</span></div>
+                <div class="pay-item frame-id-1"><img src="img/sym1.jpg"><span>BASSO</span></div>
+            </div>
+            <div class="rules-section">
+                <div class="rule-box">
+                    <h3>💎 SCATTER</h3>
+                    <img src="img/scatter.jpg" class="mini-icon">
+                    <p>3 Scatter = <strong>10 GIRI GRATIS</strong></p>
+                </div>
+                <div class="rule-box">
+                    <h3>🔥 WILD BONUS</h3>
+                    <img src="img/bonus.jpg" class="mini-icon">
+                    <p>Bonus: <strong>Laucoma, Benf e Michiena</strong> sono WILD!</p>
+                </div>
+            </div>
+        </div>
+        <button class="btn-play-game" onclick="startGame()">GIOCA ORA</button>
+    </div>
+
+    <div id="game-container" class="hidden-game">
+        <div id="win-overlay" class="hidden" onclick="skipAnimation()">
+            <div class="win-content">
+                <h1 id="win-title">BIG WIN!</h1>
+                <h2 id="win-amount"></h2>
+                <p class="skip-hint">(Clicca per saltare)</p>
+            </div>
+        </div>
+
+        <div id="bonus-overlay" class="hidden">
+            <div class="bonus-content">
+                <h1>💊 BONUS OLLARE! 💊</h1>
+                <p>HAI VINTO 10 GIRI GRATIS!</p>
+                <button class="btn-start-bonus" onclick="startFreeSpins()">INIZIA!</button>
+            </div>
+        </div>
+
+        <div class="game-wrapper">
+            <div class="header">
+                <h1 class="logo-text-small">💎 OLLARE <span>SLOTS</span> 💎</h1>
+                <div class="jackpot-box">
+                    <span class="jackpot-label">GRAND JACKPOT</span>
+                    <span id="jackpot" class="jackpot-value">10.000€</span>
+                </div>
+            </div>
+
+            <div class="slot-frame">
+                <div class="reels-container" id="reels-container">
+                    <div class="reel-col"><div class="reel" id="reel1"></div></div>
+                    <div class="reel-col"><div class="reel" id="reel2"></div></div>
+                    <div class="reel-col"><div class="reel" id="reel3"></div></div>
+                    <div class="reel-col"><div class="reel" id="reel4"></div></div>
+                    <div class="reel-col"><div class="reel" id="reel5"></div></div>
+                </div>
+                <div class="shadow-overlay"></div>
+            </div>
+
+            <div class="extra-controls">
+                <div class="speed-control">
+                    <span>VELOCITÀ:</span>
+                    <button class="btn-speed" onclick="setSpeed('slow')" id="speed-slow">🐢</button>
+                    <button class="btn-speed active" onclick="setSpeed('normal')" id="speed-normal">🚶</button>
+                    <button class="btn-speed" onclick="setSpeed('fast')" id="speed-fast">🚀</button>
+                </div>
+                <button class="btn-buy-bonus" onclick="buyBonus()">
+                    <div class="buy-label">COMPRA BONUS</div>
+                    <div class="buy-cost" id="buy-bonus-cost">100€</div>
+                </button>
+            </div>
+
+            <div class="control-panel">
+                
+                <div class="panel-section left-section">
+                    <div class="screen">
+                        <div class="screen-label">SALDO</div>
+                        <div class="screen-value" id="balance">1000.00€</div>
+                    </div>
+                    <div class="screen win-screen">
+                        <div class="screen-label">VINCITA</div>
+                        <div class="screen-value" id="win-display">0.00€</div>
+                    </div>
+                    <div class="screen free-spins-screen hidden" id="fs-panel">
+                        <div class="screen-label">GIRI GRATIS</div>
+                        <div class="screen-value" id="fs-count">10</div>
+                    </div>
+                </div>
+
+                <div class="panel-section center-section">
+                    <div class="bet-adjust">
+                        <button class="btn-circle" onclick="changeBet(-1)">➖</button>
+                        <div class="bet-display">
+                            <span class="label">PUNTATA</span>
+                            <span class="value" id="current-bet">1.00€</span>
+                        </div>
+                        <button class="btn-circle" onclick="changeBet(1)">➕</button>
+                    </div>
+                </div>
+
+                <div class="panel-section right-section">
+                    <button class="btn-auto" id="btn-auto" onclick="toggleAuto()">🔄 AUTO</button>
+                    <button class="btn-spin" id="btn-spin" onclick="spin()">GIRA</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    
+    <audio id="audio-bg" src="img/bg.mp3" loop></audio> 
+    <audio id="audio-spin" src="img/spin.mp3"></audio>
+    <audio id="audio-win" src="img/win.mp3"></audio>
+    <audio id="audio-click" src="img/click.mp3"></audio>
+    <audio id="audio-start" src="img/start_game.mp3"></audio>
+    <audio id="audio-reel-stop" src="img/reel_stop.mp3"></audio>
+    <audio id="audio-scatter" src="img/scatter_land.mp3"></audio>
+    <audio id="audio-bonus" src="img/bonus_start.mp3"></audio>
+    <audio id="audio-bigwin" src="img/big_win.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
